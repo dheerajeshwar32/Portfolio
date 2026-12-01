@@ -84,6 +84,7 @@ export function SpotlightWrapper({ children }: { children: React.ReactNode }) {
   const my = useMotionValue(0);
   const opacity = useMotionValue(0);
   const shouldReduceMotion = useReducedMotion();
+  const spotlightBackground = useMotionTemplate`radial-gradient(600px circle at ${mx}px ${my}px, var(--spotlight-color), transparent 40%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion) return;
@@ -106,7 +107,7 @@ export function SpotlightWrapper({ children }: { children: React.ReactNode }) {
           className="pointer-events-none absolute -inset-px z-10 transition-opacity duration-300"
           style={{
             opacity,
-            background: useMotionTemplate`radial-gradient(600px circle at ${mx}px ${my}px, rgba(255,255,255,.12), transparent 40%)`,
+            background: spotlightBackground,
           }}
         />
       )}

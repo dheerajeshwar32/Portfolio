@@ -1,0 +1,55 @@
+# Nagula Dheeraj Eshwar Prudhvi — Engineering Portfolio
+
+> Software Engineer & B.Tech CSE (Core) Student at VIT Vellore (2024–2028, 8.88 CGPA) · AWS Certified Cloud Practitioner · Oracle Cloud Infrastructure 2025 Certified Generative AI Professional.
+
+Live Portfolio: https://ndep-portfolio.vercel.app/
+GitHub: https://github.com/dheerajeshwar32
+LinkedIn: https://www.linkedin.com/in/nagula-dheeraj-eshwar-b297a2320/
+Email: dheerajeshwarnagula@gmail.com
+Resume: https://drive.google.com/file/d/1AccOUocoGvDmdIH8JZUpgL4GlCVYrWsD/view?usp=sharing
+
+## Featured Case Studies & Systems
+
+- **PerfectByte — Local-First File Compression** (`/projects/perfectbyte`)
+  - Live: https://perfectbyte.vercel.app
+  - Repo: https://github.com/dheerajeshwar32/PerfectByte
+  - Summary: Zero-server image & PDF compression suite compiled via WebAssembly (`@jsquash` codecs), two-stage binary search targeting a 98.8% decimal byte ceiling, 4-way concurrent Web Worker pool, 4x magnifier loupe, Service Worker WASM precaching, and rate-limited Gemini API proxy (`Upstash Redis`).
+
+- **CarbonRoute — Carbon-Aware LLM Router** (`/projects/carbonroute`)
+  - Live: https://carbon-route-alpha.vercel.app
+  - Repo: https://github.com/dheerajeshwar32/CarbonRoute
+  - Summary: Carbon-aware Gemini inference proxy routing across 5 global cloud regions using live Electricity Maps grid telemetry, 3-objective simplex scheduler (<200ms SLA), sub-10ms Upstash Redis cache hits, Terraform + Docker on AWS (VPC, ECR, ECS Fargate), OpenAPI 3.1, and 38 Vitest tests cutting estimated emissions up to 92.7%.
+
+- **KYC — Edge AI Career & Skill Matcher** (`/projects/kyc-job-skill-matching`)
+  - Live: https://code-perfect-innohack.vercel.app
+  - Repo: https://github.com/dheerajeshwar32/CodePerfect
+  - Summary: Privacy-first Edge AI career intelligence PWA ranking top 9 matches across 174 vectorized profiles (55 roles) via 384-D `Xenova/all-MiniLM-L6-v2` Web Worker embeddings, multilingual Gemini career coach (4 languages), multi-turn VoiceInterview Studio, sandboxed CodeArena verifier, and 5-axis skill radar.
+
+- **VITAL — National Organ Transplant & Allocation Engine** (`/projects/vital`)
+  - Live: https://dheerajeshwar32.github.io/VITAL/
+  - Repo: https://github.com/dheerajeshwar32/VITAL
+  - Summary: Strict 3NF Oracle 19c PL/SQL kidney allocation database engine enforcing ACID `SERIALIZABLE` isolation, HLA/ABO clinical scoring, 24-hour Cold Ischemia Time telemetry, and FastAPI + React clinical consoles.
+
+- **Simmer — Custom LLVM Optimizing Compiler** (`/projects/simmer`)
+  - Live: https://simmer-6v9k.onrender.com/
+  - Repo: https://github.com/dheerajeshwar32/Simmer
+  - Summary: Hand-rolled recursive-descent DSL compiler generating ASTs, strongly-typed LLVM IR via `llvmlite`, `-O3` PassBuilder optimization passes, in-memory JIT execution, native `.s`/`.o` codegen, and an interactive web playground.
+
+- **VaultFS — Virtual File System & Visual Workbench** (`/projects/vaultfs`)
+  - Live: https://vaultfs.onrender.com/
+  - Repo: https://github.com/dheerajeshwar32/VaultFS
+  - Summary: Persistent 128 KB binary disk-image (`disk.img`) VFS implementing Contiguous, Linked, and Indexed block allocation, live defragmentation (0.0% post-run fragmentation), fault injection, inode `fsck` repair, 16x16 SVG Bezier sector matrix, and interactive web terminal.
+
+- **Estora — AI-Powered Real Estate Platform** (`/projects/estora`)
+  - Live: https://estora-realestate.vercel.app
+  - Repo: https://github.com/dheerajeshwar32/Estora
+  - Summary: Netmaxin internship capstone featuring Gemini natural-language search with 3-attempt exponential-backoff retries, 14 lazy route chunks, paginated Firestore queries (12/page), 3-property comparison matrix, EMI calculator, and broker Admin Dashboard.
+
+## Credentials
+
+- AWS Certified Cloud Practitioner (Amazon Web Services · Nov 2026)
+- Oracle Cloud Infrastructure 2025 Certified Generative AI Professional (Oracle · 92% · Jul 2026)
+- Web Development Virtual Internship Certificate — Netmaxin Group (AICTE · Oct 2026)
+- Deloitte Technology Job Simulation (Forage)
+- INNOHACK 2.0 Certificate of Participation (VIT Vellore · Aug 2026)
+- Software Test Engineer Certificate (MSDE Skill India & NASSCOM · Jul 2026)

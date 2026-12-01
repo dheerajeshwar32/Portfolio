@@ -18,6 +18,8 @@
   --destructive-foreground: #ffffff;
   --border: #bfdbfe; 
   --ring: #3b82f6;
+  --spotlight-color: rgba(37, 99, 235, 0.12);
+  --hero-glow: rgba(37, 99, 235, 0.45);
 }
 
 @theme inline {
@@ -57,6 +59,8 @@
   --destructive-foreground: #ffffff;
   --border: #1d2739;
   --ring: #94a3b8;
+  --spotlight-color: rgba(255, 255, 255, 0.12);
+  --hero-glow: rgba(255, 255, 255, 0.9);
 }
 
 * {

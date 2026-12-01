@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useSyncExternalStore, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ExternalLink } from "lucide-react";
@@ -36,6 +36,10 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   tools,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const dialogTitleId = useId();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -44,11 +48,19 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      wasOpenRef.current = true;
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      const focusTimer = window.setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 20);
       return () => {
+        window.clearTimeout(focusTimer);
         document.body.style.overflow = originalOverflow;
       };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      cardRef.current?.focus();
     }
   }, [isOpen]);
 
@@ -63,14 +75,27 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsOpen(true);
+    }
+  };
+
   const hasMeta = !!tag;
   const hasFooter = !!(githubUrl || liveUrl);
 
   return (
     <>
-      <Card 
+      <Card
+        ref={cardRef}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label={`View details for ${headline}`}
         onClick={() => setIsOpen(true)}
-        className="flex w-full max-w-sm flex-col gap-3 overflow-hidden rounded-3xl border p-3 shadow-lg cursor-pointer hover:border-foreground/30 transition-colors h-full"
+        onKeyDown={handleCardKeyDown}
+        className="flex w-full max-w-sm flex-col gap-3 overflow-hidden rounded-3xl border p-3 shadow-lg cursor-pointer hover:border-foreground/30 transition-colors h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {cover && (
           <CardHeader className="p-0">
@@ -107,7 +132,11 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
         </CardContent>
 
         {hasFooter && (
-          <CardFooter className="p-3 pt-0 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <CardFooter
+            className="p-3 pt-0 flex items-center gap-2"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+          >
             {githubUrl && (
               <a
                 href={githubUrl}
@@ -152,6 +181,9 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
                 className="fixed inset-0 bg-background/80 backdrop-blur-sm"
               />
               <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={dialogTitleId}
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -160,9 +192,11 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
                 className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl z-10 flex flex-col max-h-[90vh]"
               >
                 <div className="flex-1 overflow-y-auto p-6 md:p-8">
-                  <button 
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
                     onClick={() => setIsOpen(false)}
-                    className="absolute top-4 right-4 z-20 p-2 rounded-full bg-muted/80 hover:bg-muted text-foreground transition-colors"
+                    className="absolute top-4 right-4 z-20 p-2 rounded-full bg-muted/80 hover:bg-muted text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label="Close dialog"
                   >
                     <X size={20} />
@@ -207,7 +241,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
                     )}
                   </div>
                   
-                  <h3 className="text-2xl sm:text-3xl font-bold mb-4 text-card-foreground">{headline}</h3>
+                  <h3 id={dialogTitleId} className="text-2xl sm:text-3xl font-bold mb-4 text-card-foreground">{headline}</h3>
                   
                   <div className="prose prose-sm md:prose-base dark:prose-invert text-muted-foreground mb-8">
                     <p>{fullDescription || excerpt}</p>

@@ -18,7 +18,7 @@ import { EducationSection } from "@/components/sections/education-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { NAV_TABS } from "@/lib/data";
 import { useTheme } from "next-themes";
-import { Mail, ExternalLink, Moon, Sun, Link2, Menu, X, FileText } from "lucide-react";
+import { Mail, ExternalLink, Moon, Sun, Menu, X, FileText } from "lucide-react";
 
 /* ────────────────────────────────────────────────────────────── */
 /* MAIN COMPONENT                                                 */
@@ -31,6 +31,7 @@ export default function Home() {
     () => false
   );
   const [navVisible, setNavVisible] = useState(false);
+  const [activeSection, setActiveSection] = useState(NAV_TABS[0].id);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
   
@@ -46,7 +47,45 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let frameId: number | null = null;
+
+    const updateActiveSection = () => {
+      frameId = null;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.38;
+      let current = NAV_TABS[0].id;
+      for (const tab of NAV_TABS) {
+        const sectionEl = document.getElementById(tab.id);
+        if (sectionEl && sectionEl.getBoundingClientRect().top <= triggerY) {
+          current = tab.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const handleScroll = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   const scrollTo = (id: string) => {
+    setActiveSection(id);
     setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -69,17 +108,20 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
           <button
+            type="button"
             onClick={() => scrollTo("hero")}
+            aria-label="Scroll to top"
             className={`text-lg font-bold tracking-widest text-foreground hover:opacity-70 transition-opacity uppercase ${spaceGrotesk.className}`}
           >
             NDEP
           </button>
           
           {/* Desktop Nav */}
-          <Tabs tabs={NAV_TABS} onTabChange={scrollTo} className="hidden md:block" />
+          <Tabs tabs={NAV_TABS} activeTab={activeSection} onTabChange={scrollTo} className="hidden md:block" />
           
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground hidden sm:block"
               aria-label="Toggle theme"
@@ -99,6 +141,7 @@ export default function Home() {
 
             <MagneticButton>
               <button
+                 type="button"
                  onClick={() => scrollTo("contact")}
                  className="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity"
                >
@@ -107,7 +150,11 @@ export default function Home() {
             </MagneticButton>
             
             {/* Mobile Menu Toggle */}
-            <button 
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-menu"
               className="p-2 md:hidden text-foreground"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
@@ -120,6 +167,7 @@ export default function Home() {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
+              id="mobile-nav-menu"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -129,8 +177,13 @@ export default function Home() {
                 {NAV_TABS.map((tab) => (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => scrollTo(tab.id)}
-                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground py-2"
+                    className={`text-left text-sm py-2 transition-colors ${
+                      activeSection === tab.id
+                        ? "font-semibold text-foreground"
+                        : "font-medium text-muted-foreground hover:text-foreground"
+                    }`}
                   >
                     {tab.label}
                   </button>
@@ -145,6 +198,7 @@ export default function Home() {
                   <FileText size={16} /> Resume
                 </a>
                 <button
+                  type="button"
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                   className="flex items-center gap-3 text-sm font-medium text-muted-foreground py-2"
                 >
@@ -198,9 +252,9 @@ export default function Home() {
                   <motion.span
                     animate={shouldReduceMotion ? {} : {
                       textShadow: [
-                        "0px 0px 0px rgba(255,255,255,0)",
-                        "0px 0px 20px rgba(255,255,255,1)",
-                        "0px 0px 0px rgba(255,255,255,0)",
+                        "0px 0px 0px transparent",
+                        "0px 0px 18px var(--hero-glow)",
+                        "0px 0px 0px transparent",
                       ],
                       opacity: [1, 1, 1],
                       scale: [1, 1.05, 1],
@@ -237,6 +291,7 @@ export default function Home() {
             >
               <MagneticButton>
                 <button
+                  type="button"
                   onClick={() => scrollTo("projects")}
                   className="px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold hover:opacity-85 active:scale-95 transition-all flex items-center gap-2 shadow-lg"
                 >
@@ -264,7 +319,12 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full border border-border/70 bg-background/30 backdrop-blur-sm hover:bg-background/60 active:scale-95 transition-all flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
-                  <Link2 size={14} /> LinkedIn
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  LinkedIn
                 </a>
               </MagneticButton>
             </motion.div>
