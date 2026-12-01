@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
           {project.tag && (
-            <Badge className="rounded-full bg-secondary text-secondary-foreground px-3.5 py-1 text-xs font-semibold uppercase tracking-wider">
+            <Badge variant="secondary" className="rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider">
               {project.tag}
             </Badge>
           )}

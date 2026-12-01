@@ -7,6 +7,7 @@ export const FlipLinksSection = () => {
     <section className="grid place-content-center gap-2 bg-background px-8 py-24 text-foreground">
       <FlipLink href="https://github.com/dheerajeshwar32">GITHUB</FlipLink>
       <FlipLink href="https://www.linkedin.com/in/nagula-dheeraj-eshwar-b297a2320/">LINKEDIN</FlipLink>
+      <FlipLink href="https://codeforces.com/profile/dheeraj32">CODEFORCES</FlipLink>
       <FlipLink href="mailto:dheerajeshwarnagula@gmail.com">EMAIL</FlipLink>
       <FlipLink href="tel:+918688921945">PHONE</FlipLink>
       <FlipLink href="https://instagram.com/dheeraj_eshwar32">INSTAGRAM</FlipLink>

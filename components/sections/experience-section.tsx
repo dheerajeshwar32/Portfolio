@@ -1,8 +1,7 @@
+import { ExternalLink } from "lucide-react";
 import { spaceGrotesk } from "@/lib/fonts";
 import { FadeIn, SectionLabel } from "@/components/ui/helpers";
 import { experience } from "@/lib/data";
-
-
 
 export function ExperienceSection() {
   return (
@@ -24,7 +23,19 @@ export function ExperienceSection() {
                   <div className="bg-card/60 backdrop-blur-sm border border-border rounded-2xl p-6 hover:border-foreground/20 transition-colors duration-300">
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
                       <div>
-                        <h3 className="font-semibold text-lg">{exp.role}</h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold text-lg">{exp.role}</h3>
+                          {exp.certificateUrl && (
+                            <a
+                              href={exp.certificateUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-2 py-0.5 rounded-full border border-border bg-background/60"
+                            >
+                              Certificate <ExternalLink size={11} />
+                            </a>
+                          )}
+                        </div>
                         <p className="text-muted-foreground text-sm">{exp.org} · {exp.location}</p>
                       </div>
                       <span

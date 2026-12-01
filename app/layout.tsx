@@ -7,10 +7,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ndep-portfolio.vercel.app"),
   title: "NDEP — Portfolio",
   description:
-    "Software Engineer | B.Tech CSE (Core) @ VIT Vellore | Web Infrastructure, Edge Computing, Algorithms",
+    "Software Engineer | AWS Certified Cloud Practitioner & OCI GenAI Pro | B.Tech CSE @ VIT Vellore | Full-Stack, Edge AI & Systems",
   openGraph: {
     title: "Nagula Dheeraj Eshwar Prudhvi | Software Engineer",
-    description: "Software Engineer | B.Tech CSE (Core) @ VIT Vellore | Web Infrastructure, Edge Computing, Algorithms",
+    description:
+      "Software Engineer | AWS Certified Cloud Practitioner & OCI GenAI Pro | B.Tech CSE @ VIT Vellore | Full-Stack, Edge AI & Systems",
     url: "https://ndep-portfolio.vercel.app/",
     siteName: "NDEP Portfolio",
     locale: "en_US",
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nagula Dheeraj Eshwar Prudhvi | Software Engineer",
-    description: "Software Engineer | B.Tech CSE (Core) @ VIT Vellore | Web Infrastructure, Edge Computing, Algorithms",
+    description:
+      "Software Engineer | AWS Certified Cloud Practitioner & OCI GenAI Pro | B.Tech CSE @ VIT Vellore | Full-Stack, Edge AI & Systems",
   },
 };
 

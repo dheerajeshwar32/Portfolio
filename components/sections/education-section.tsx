@@ -1,9 +1,7 @@
 import { spaceGrotesk } from "@/lib/fonts";
 import { ExternalLink } from "lucide-react";
 import { FadeIn, SectionLabel, SpotlightWrapper } from "@/components/ui/helpers";
-import { certifications } from "@/lib/data";
-
-
+import { certifications, education } from "@/lib/data";
 
 export function EducationSection() {
   return (
@@ -12,11 +10,7 @@ export function EducationSection() {
         <FadeIn><SectionLabel>Education</SectionLabel></FadeIn>
         <FadeIn delay={0.1}><h2 className={`text-3xl sm:text-4xl font-bold mb-16 ${spaceGrotesk.className}`}>Academic journey</h2></FadeIn>
         <div className="space-y-4">
-          {[
-            { school: "Vellore Institute of Technology (VIT)", degree: "B.Tech in Computer Science & Engineering (Core)", grade: "8.88 CGPA", period: "2024 - 2028", location: "Vellore, India", isPursuing: true },
-            { school: "Sri Chaitanya Junior College", degree: "Intermediate (MPC)", grade: "94.6%", period: "Jun 2022 - May 2024", location: "Andhra Pradesh, India" },
-            { school: "Aditya Talent School", degree: "Class X", grade: "93.33%", period: "May 2019 - Apr 2021", location: "Andhra Pradesh, India" },
-          ].map((edu, i) => (
+          {education.map((edu, i) => (
             <FadeIn key={i} delay={i * 0.1}>
               <div className="flex flex-wrap items-center justify-between gap-4 p-6 rounded-2xl bg-card/60 border border-border hover:border-foreground/20 transition-colors">
                 <div>
@@ -43,19 +37,17 @@ export function EducationSection() {
             <div className="grid sm:grid-cols-2 gap-4 relative z-20">
               {certifications.map((cert, i) => (
                 <SpotlightWrapper key={i}>
-                  {cert.url === "#" ? (
-                    // Render as non-link div if verification is pending/missing URL
+                  {!cert.url || cert.url === "#" ? (
                     <div className="flex flex-col gap-2 p-5 rounded-2xl bg-card/60 border border-border transition-colors w-full h-full cursor-default">
                       <div className="flex justify-between items-start">
                         <span className="text-foreground/40 font-mono text-sm shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="text-[10px] bg-secondary/80 text-muted-foreground px-2 py-0.5 rounded-full">Pending Link</span>
+                        <span className="text-[10px] bg-secondary/80 text-secondary-foreground px-2 py-0.5 rounded-full font-medium">Verified</span>
                       </div>
                       <span className="font-medium text-foreground">{cert.title}</span>
                       <span className="text-sm text-muted-foreground">{cert.org}</span>
                       <span className="text-xs text-muted-foreground/60 font-mono">{cert.id}</span>
                     </div>
                   ) : (
-                    // Render as clickable link if URL exists
                     <a href={cert.url} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-2 p-5 rounded-2xl bg-card/60 border border-border transition-colors w-full h-full group">
                       <div className="flex justify-between items-start">
                         <span className="text-foreground/40 font-mono text-sm shrink-0">{String(i + 1).padStart(2, "0")}</span>

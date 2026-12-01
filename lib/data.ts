@@ -34,56 +34,81 @@ export interface Project {
   caseStudy?: CaseStudy;
 }
 
+export interface ExperienceItem {
+  role: string;
+  org: string;
+  period: string;
+  location: string;
+  certificateUrl?: string;
+  points: string[];
+  accent: string;
+}
+
+export interface EducationItem {
+  school: string;
+  degree: string;
+  grade: string;
+  period: string;
+  location: string;
+  isPursuing?: boolean;
+}
+
+export interface CertificationItem {
+  title: string;
+  org: string;
+  id: string;
+  url?: string;
+}
+
 export const projects: Project[] = [
   {
     slug: "perfectbyte",
     hasCaseStudy: true,
     headline: "PerfectByte — Local-First File Compression",
-    excerpt: "Privacy-first toolkit that compresses images and PDFs to an exact target byte size, entirely on-device.",
-    fullDescription: "A privacy-first file utility that compresses images and PDFs down to an exact target byte size using a custom binary-search algorithm. Features an interactive 4× magnifier loupe, Gemini AI conversational command bar, precision size stepper with live decimal byte meters, and bulk folder processing via Web Workers.",
-    tools: ["React", "WebAssembly", "TypeScript", "Tailwind CSS", "Web Workers", "Gemini API"],
+    excerpt: "Zero-server file compression suite across 4 image codecs & PDFs hitting a 98.8% decimal byte ceiling entirely on-device.",
+    fullDescription: "A zero-server compression and media optimization suite engineered with React, TypeScript, Vite, and WebAssembly across 4 image codecs (WebP, JPEG, PNG, AVIF) & PDFs. Uses a two-stage binary search targeting a 98.8% decimal byte ceiling with 0 bytes uploaded, backed by a bounded 4-way concurrent pipeline with JSZip export, Service Worker precaching (up to 5 MB WASM assets), a 4x magnifier loupe, and a rate-limited serverless Google Gemini API proxy.",
+    tools: ["React", "TypeScript", "Vite", "WebAssembly", "Web Workers", "Gemini API", "Upstash Redis", "Tailwind CSS"],
     cover: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80",
     tag: "Web Architecture",
     githubUrl: "https://github.com/dheerajeshwar32/PerfectByte",
     liveUrl: "https://perfectbyte.vercel.app",
     caseStudy: {
-      challenge: "Users frequently need to submit documents and images under strict file-size limits for government, university, and employment portals (e.g. UPSC, SSC) that enforce strict decimal caps (N × 1,000 bytes). Existing web utilities upload private documents to remote cloud servers, causing security risks, privacy leaks, and slow round-trip latencies.",
+      challenge: "Users frequently need to submit documents and images under strict file-size limits for government, university, and employment portals enforcing decimal limits (N × 1,000 bytes). Conventional utilities upload private documents to remote cloud servers, causing privacy leaks and round-trip latency.",
       architecture: [
         {
-          title: "In-Browser WebAssembly Pipeline",
-          description: "Runs native C/Rust codecs compiled to WebAssembly (@jsquash/webp, @jsquash/jpeg, @jsquash/png, @jsquash/avif) directly inside the browser, guaranteeing zero file bytes ever leave the client device."
+          title: "In-Browser WebAssembly Codec Pipeline",
+          description: "Runs native C/Rust encoders compiled to WebAssembly (@jsquash/webp, @jsquash/jpeg, @jsquash/png, @jsquash/avif) and local PDF engines directly inside the browser with zero bytes leaving the device."
         },
         {
-          title: "Two-Stage Precision Search & Decimal Margin",
-          description: "Implements a logarithmic binary-search convergence algorithm with a 98.8% safety ceiling calibrated for decimal portal caps. Includes an already-under-target bypass guard and adaptive resolution scaling fallback (0.85 to 0.15)."
+          title: "Two-Stage Binary Search & 98.8% Decimal Ceiling",
+          description: "Implements a logarithmic binary-search quality heuristic targeting 98.8% of the user's decimal byte budget, paired with an untouched bypass guard and adaptive resolution scaling (0.85 down to 0.15)."
         },
         {
-          title: "Multi-Threaded Web Worker Pool",
-          description: "Offloads intensive rasterization, PDF parsing, and image transformations to background worker threads, preserving a smooth 60fps UI experience even during bulk multi-file processing."
+          title: "Bounded 4-Way Concurrent Batch & PWA Cache",
+          description: "Orchestrates a 4-way concurrent processing queue with client-side JSZip export and Workbox Service Worker precaching up to 5 MB of WASM payloads for seamless offline execution."
         },
         {
-          title: "AI Command Bar & Quality Loupe",
-          description: "Integrates a Gemini-powered natural language command bar for intent queueing (e.g., 'compress under 100KB as WebP') alongside an interactive 4× zoom magnifier loupe for side-by-side artifact inspection."
+          title: "Rate-Limited Gemini Command Center & 4x Loupe",
+          description: "Deploys a Vercel serverless Gemini API proxy mapping natural-language intents to 4 automated compression workflows under a 5 req/min Upstash Redis sliding-window limit, alongside an interactive 4x magnifier loupe."
         }
       ],
       technicalHighlights: [
-        "100% local-first architecture ensuring complete zero-knowledge data privacy",
-        "Interactive 4× magnification loupe for live side-by-side compression artifact comparison",
-        "Natural-language AI command bar with automated intent queueing via Google Gemini API",
-        "Precision target size stepper (+/- 10 KB, 50 KB) and decimal safety-ceiling byte meter",
-        "Logarithmic convergence heuristic targeting exact byte tolerances within +/- 1%",
-        "Home dropzone intelligent routing, remove-from-batch controls, and offline PWA pre-caching"
+        "100% local-first execution across 4 WASM image codecs & PDFs with 0 bytes uploaded",
+        "Bounded 4-way concurrent pipeline with JSZip batch export and up to 5 MB Service Worker WASM precaching",
+        "Interactive 4x zoom magnifier loupe, +/- KB target stepper, and live decimal byte-meter UI",
+        "Serverless Gemini API proxy (gemini-3.5-flash) with 4 tool declarations & 5 req/min Upstash Redis rate limit",
+        "Lighthouse SEO & agentic discovery optimization (route splitting, llms.txt, .well-known/ai-catalog.json)"
       ],
       metrics: [
-        { label: "Data Leak Risk", value: "0% (Local)" },
-        { label: "Target Accuracy", value: "99.2%" },
-        { label: "UI Thread Latency", value: "< 16ms" },
-        { label: "Thread Model", value: "Web Workers" }
+        { label: "Data Uploaded", value: "0 Bytes (Local)" },
+        { label: "Decimal Ceiling", value: "98.8% Safety Cap" },
+        { label: "Worker Pool", value: "4-Way Bounded" },
+        { label: "AI Rate Limit", value: "5 req/min (Redis)" }
       ],
       outcomes: [
-        "Eliminated server bandwidth and storage infrastructure costs entirely via pure client-side processing.",
-        "Delivered sub-second compression cycles for high-resolution images.",
-        "Deployed to production on Vercel with responsive, accessible Tailwind CSS interface."
+        "Eliminated cloud storage & egress costs completely through pure client-side WASM compute.",
+        "Achieved deterministic decimal compliance across government & portal uploads with offline PWA readiness.",
+        "Delivered 4-tier cosmic dark mode, mobile viewport responsiveness, and Enterprise Privacy Policy UX."
       ]
     }
   },
@@ -91,91 +116,101 @@ export const projects: Project[] = [
     slug: "carbonroute",
     hasCaseStudy: true,
     headline: "CarbonRoute — Carbon-Aware LLM Router",
-    excerpt: "Routes LLM inference requests based on live carbon intensity, latency, and cost SLA weights.",
-    fullDescription: "An inference router that decides where to send an LLM request based on live carbon intensity, latency, and cost-priority weights. Targets a sub-200ms latency SLA while balancing cost and carbon-intensity.",
-    tools: ["React", "Node.js", "Upstash Redis", "Tailwind CSS"],
+    excerpt: "Carbon-aware Gemini inference proxy routing across 5 global cloud regions via live grid telemetry and AWS ECS/Terraform.",
+    fullDescription: "A carbon-aware AI inference gateway in Node.js and TypeScript that routes Google Gemini LLM workloads across 5 global cloud regions with automatic failover, cutting estimated carbon emissions by up to 92.7%. Features a continuous 3-objective simplex scheduler ingesting live Electricity Maps API telemetry under <200ms SLAs, Upstash Redis caching (sub-10ms, 100% emission-free hits), Infrastructure-as-Code via Terraform & Docker on AWS (VPC, ECR, ECS Fargate), OpenAPI 3.1 contracts, and 38 passing Vitest tests.",
+    tools: ["TypeScript", "Node.js", "React", "AWS (ECS, ECR, VPC)", "Terraform", "Docker", "Upstash Redis", "Gemini API"],
     cover: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
     tag: "Systems / Edge Compute",
     githubUrl: "https://github.com/dheerajeshwar32/CarbonRoute",
     liveUrl: "https://carbon-route-alpha.vercel.app",
     caseStudy: {
-      challenge: "Large Language Model (LLM) inference carries substantial and geographically variable carbon footprints. Running inference in regions powered by fossil fuels yields significantly higher carbon emissions than in renewable regions, yet conventional API gateways route solely on latency or price.",
+      challenge: "Large Language Model inference carries large, geographically variable carbon intensity—fossil thermal grids emit up to 10x more gCO2e/kWh than renewable hydro/wind hubs. Conventional API gateways route purely on ping latency or price without real-time carbon awareness.",
       architecture: [
         {
-          title: "Real-Time Grid Carbon Telemetry",
-          description: "Continuously polls regional power grid APIs to stream live marginal carbon emissions data (gCO2eq/kWh) across worldwide cloud data centers."
+          title: "Continuous 3-Objective Simplex Scheduler",
+          description: "Evaluates 5 global cloud regions (Finland, Ireland, Netherlands, N. Virginia, Mumbai) using simplex-normalized carbon, cost, and latency weights rounded to 4-decimal precision under hard <200ms latency SLA bounds."
         },
         {
-          title: "Multi-Objective SLA Optimization",
-          description: "Formulates a dynamic scoring objective balancing real-time grid emissions, provider response latency, and per-token pricing to determine the optimal inference route."
+          title: "Mutex-Locked Grid Telemetry Worker",
+          description: "Background worker continuously polls the Electricity Maps API with AbortSignal timeouts, atomically swapping in-memory regional carbon snapshots (gCO2e/kWh) and fallback states."
         },
         {
-          title: "Ultra-Low-Latency Edge Proxy",
-          description: "Leverages Node.js and Upstash Redis for distributed micro-caching of routing policies, evaluating dispatch decisions in under 20ms to protect the end-to-end SLA."
+          title: "Zero-Emission Upstash Redis Edge Cache",
+          description: "Intercepts repeated prompts in distributed Redis / LRU memory caches, serving hits in under 10ms with 0g CO2e emissions and 100% token savings."
+        },
+        {
+          title: "AWS ECS/Terraform & Nordic Observatory UI",
+          description: "Containerized Express gateway provisioned with Terraform across AWS VPC, ECR, and ECS Fargate (plus Render production deployment), paired with a React 19 Nordic Observatory telemetry console and OpenAPI 3.1 spec."
         }
       ],
       technicalHighlights: [
-        "Dynamic multi-factor optimization balancing carbon intensity, latency SLA, and token expense",
-        "Sub-20ms policy resolution leveraging distributed Redis micro-caches",
-        "Seamless automatic failover to fallback providers when regional grid intensity spikes",
-        "Real-time analytics dashboard rendering cumulative carbon savings and latency distributions"
+        "Cuts estimated inference emissions by up to 92.7% across 5 global cloud regions with automatic failover",
+        "Infrastructure-as-Code provisioning across AWS VPC, ECR, and ECS Fargate using Terraform & Docker",
+        "Strict <200ms SLA enforcement with HTTP 422 relaxation diagnostics and model-aware Gemini thinkingLevel routing",
+        "Sub-10ms Upstash Redis cache hits delivering 100% emission-free responses",
+        "Verified by 38 unit and integration test cases across 4 Vitest suites and Zod schema validation"
       ],
       metrics: [
-        { label: "Emission Reduction", value: "Up to 38%" },
-        { label: "Decision Overhead", value: "< 20ms" },
-        { label: "Total SLA Window", value: "< 200ms" },
-        { label: "Routing Availability", value: "99.9%" }
+        { label: "Emission Savings", value: "Up to 92.7%" },
+        { label: "Cache Hit Speed", value: "Sub-10ms (0g CO2)" },
+        { label: "Cloud Infra", value: "AWS ECS / Terraform" },
+        { label: "Test Coverage", value: "38 / 38 (Vitest)" }
       ],
       outcomes: [
-        "Reduced carbon intensity of inference workloads by up to 38% without exceeding 200ms round-trip latency.",
-        "Architected scalable edge proxy deployed across distributed serverless regions.",
-        "Demonstrated viable green computing practices for modern enterprise AI engineering."
+        "Reduced estimated inference emissions up to 92.7% vs. baseline coal-heavy regions within a 200ms SLA.",
+        "Verified reliability with 38 Vitest unit/integration tests and machine-readable OpenAPI 3.1 contracts.",
+        "Shipped full-stack split architecture across Vercel (React 19 UI), Render, and AWS ECS/ECR."
       ]
     }
   },
   {
     slug: "kyc-job-skill-matching",
     hasCaseStudy: true,
-    headline: "KYC — In-Browser Job-Skill Matching",
-    excerpt: "Privacy-first job-skill matching PWA with an AI career coach, built for InnoHack 2.0.",
-    fullDescription: "Matches candidates to jobs using Transformers.js for in-browser semantic skill-matching via client-side cosine similarity. Validated at 100% top-match domain accuracy. Ships as an offline-capable PWA.",
-    tools: ["Transformers.js", "Gemini API", "Firebase", "React"],
+    headline: "KYC — Edge AI Career & Skill Matcher",
+    excerpt: "Privacy-first Edge AI career PWA ranking 174 vectorized profiles (55 roles) via 384-D client embeddings, VoiceInterview & CodeArena.",
+    fullDescription: "A privacy-first Edge AI career intelligence PWA powered by React, Web Workers, and Transformers.js (Xenova/all-MiniLM-L6-v2), ranking top 9 role matches across 174 vectorized profiles (55 roles) using 384-D client-side embeddings with zero server-side inference. Features an adaptive Google Gemini API career coach generating 3-step roadmaps in 4 languages (English, Hindi, Telugu, Tamil), a multi-turn VoiceInterview studio (/api/interview), a sandboxed CodeArena verifier, and a 5-axis skill analytics dashboard with offline Guest Mode.",
+    tools: ["React", "Transformers.js", "Web Workers", "Gemini API", "Firebase", "Tailwind CSS"],
     cover: "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=800&q=80",
-    tag: "AI / Web Development",
+    tag: "AI / Edge ML",
     githubUrl: "https://github.com/dheerajeshwar32/CodePerfect",
     liveUrl: "https://code-perfect-innohack.vercel.app",
     caseStudy: {
-      challenge: "Recruiting workflows traditionally require candidates to submit sensitive resumes to centralized servers. In addition to serious privacy concerns, keyword-matching search engines fail to understand semantic equivalence between related technical competencies.",
+      challenge: "Recruiting platforms force candidates to upload private resumes to remote servers and rely on brittle keyword matching. Applicants also lack private environments to validate technical skills via live coding or realistic multi-turn voice interviews.",
       architecture: [
         {
-          title: "In-Browser Vector Embedding Generation",
-          description: "Runs quantized transformer models directly inside the browser using Transformers.js and ONNX Runtime Web, mapping resumes and job descriptions into high-dimensional semantic vector spaces entirely on-device."
+          title: "384-D MiniLM Web Worker Matching Engine",
+          description: "Executes quantized Xenova/all-MiniLM-L6-v2 inside a dedicated Web Worker, mapping resumes and 174 vectorized job profiles across 55 unique roles into 384-dimensional vectors to rank the top 9 matches strictly on-device."
         },
         {
-          title: "Client-Side Cosine Similarity Engine",
-          description: "Computes mathematical dot products and cosine similarity scores across candidate vectors in JavaScript, ranking applicant relevance with zero server roundtrips."
+          title: "Multi-Turn VoiceInterview Studio",
+          description: "Built an adaptive 3-round conversational interview studio backed by /api/interview and browser Web Speech API synthesis with offline rubric scoring and automatic competency persistence."
         },
         {
-          title: "Generative AI Career Roadmaps",
-          description: "Integrates Google's Gemini API to detect individual skill deficiencies and synthesize actionable, personalized step-by-step learning roadmaps."
+          title: "Sandboxed CodeArena & 5-Axis Radar Analytics",
+          description: "Integrated live role-tailored coding challenges executed safely in an isolated sandbox alongside a 5-axis Recharts skill radar dashboard backed by IndexedDB (Dexie)."
+        },
+        {
+          title: "Multilingual Gemini API Career Coach",
+          description: "Streams personalized 3-step upskilling roadmaps with automatic Gemini model fallback and full internationalization across 4 languages (English, Hindi, Telugu, Tamil)."
         }
       ],
       technicalHighlights: [
-        "100% client-side vector inference with zero candidate profile data leaves the local machine",
-        "High-dimensional cosine similarity matching with 100% top-match domain accuracy",
-        "Progressive Web App (PWA) architecture supporting complete offline operation via Service Workers",
-        "Interactive gap-analysis dashboard pairing visual skill graphs with automated learning roadmaps"
+        "Ranks top 9 role matches across 174 vectorized profiles (55 roles) via 384-D in-browser cosine similarity",
+        "Zero server-side resume inference; offline-first IndexedDB persistence and Guest Mode support",
+        "Adaptive multi-turn VoiceInterview Studio (/api/interview) paired with sandboxed CodeArena coding verification",
+        "Multilingual UI and Gemini career coach localized across English, Hindi, Telugu, and Tamil (i18next)",
+        "Warm Champagne Ivory & Velvet Aubergine design system using TopLayerDialog semantics and llms.txt"
       ],
       metrics: [
-        { label: "Domain Accuracy", value: "100%" },
-        { label: "Server Data Exfiltration", value: "0 Bytes" },
-        { label: "Embedding Runtime", value: "In-Browser" },
-        { label: "PWA Offline Mode", value: "Supported" }
+        { label: "Role Corpus", value: "174 Profiles / 55 Roles" },
+        { label: "Vector Space", value: "384-D MiniLM" },
+        { label: "Localization", value: "4 Languages (PWA)" },
+        { label: "Live Verification", value: "Voice + CodeArena" }
       ],
       outcomes: [
-        "Awarded and validated at InnoHack 2.0 (VIT Vellore) with perfect top-match domain accuracy.",
-        "Demonstrated the viability of running localized LLM/transformer embeddings in client-side web apps.",
-        "Shipped as an installable PWA with persistent client caching."
+        "Built at InnoHack 2.0 (VIT Vellore) and continuously evolved into a full Edge-AI career preparation suite.",
+        "Eliminated resume data exfiltration completely via local WASM vector embeddings and Web Workers.",
+        "Deployed production React 19 + Vercel serverless experience with Firebase Google Auth and Guest Mode."
       ]
     }
   },
@@ -344,52 +379,50 @@ export const projects: Project[] = [
     slug: "estora",
     hasCaseStudy: true,
     headline: "Estora — AI-Powered Real Estate Platform",
-    excerpt: "Real-time AI-powered real estate platform and serverless property search assistant for natural-language property discovery and insights.",
-    fullDescription: "A high-performance luxury real estate discovery platform integrating Google Gemini API for conversational property search, AI valuation insights, and smart comparison workflows built on a serverless architecture with Firebase and Tailwind CSS.",
-    tools: ["React", "Firebase", "Gemini API", "Serverless Functions", "Tailwind CSS", "Vercel"],
+    excerpt: "Luxury Royal Navy & Gold AI real estate discovery platform featuring Gemini search, 14 lazy route chunks, and paginated Firestore.",
+    fullDescription: "A high-performance luxury real estate discovery platform styled in a Royal Navy Blue & Champagne Gold visual system, built with React 19, Vite, Firebase/Firestore, and Tailwind CSS v4. Integrates a serverless Google Gemini API search assistant with 3-attempt exponential-backoff retries, 14 lazy-loaded route chunks, paginated Firestore queries (12/page), a 3-property side-by-side comparison matrix, realistic INR pricing telemetry, interactive Google Maps, and an authenticated broker Admin Dashboard.",
+    tools: ["React", "Firebase", "Gemini API", "Serverless Functions", "Tailwind CSS", "Vite", "Framer Motion", "Vercel"],
     cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
     tag: "AI / Web Platform",
     githubUrl: "https://github.com/dheerajeshwar32/Estora",
     liveUrl: "https://estora-realestate.vercel.app",
     caseStudy: {
-      challenge: "Real estate portals typically rely on rigid tabular search filters (exact price brackets, bedroom counts) that fail to interpret nuanced natural language buyer intentions, while static listing cards prevent side-by-side comparison across luxury amenities and mortgage implications.",
+      challenge: "Real estate portals often rely on rigid tabular search filters and ship monolithic JavaScript bundles that suffer from layout shifts and transient serverless AI API failures, while static listing cards block side-by-side comparison across INR pricing and mortgage terms.",
       architecture: [
         {
-          title: "Gemini AI Semantic Query Pipeline",
-          description: "Deploys a Vercel serverless function invoking Google's Gemini API to parse natural language buyer prompts into structured JSON query filters (budget boundaries, bedroom counts, location tags, and luxury amenities)."
+          title: "Resilient Gemini AI Search Pipeline",
+          description: "Deploys a Vercel serverless API gateway (/api/ai-search) invoking Google's Gemini API with 3-attempt exponential-backoff retries to parse conversational buyer prompts into structured JSON filters."
         },
         {
-          title: "Multi-Property Comparison Matrix",
-          description: "Engineered a side-by-side modal comparison matrix evaluating up to 3 properties simultaneously across carpet area, price per sq.ft, maintenance costs, and luxury specifications."
+          title: "14 Lazy-Loaded Routes & Paginated Firestore",
+          description: "Code-splits 14 route chunks via React.lazy/Suspense and queries Firebase Firestore in cursor-based pages of 12 listings alongside 0 CLS and instant hero LCP performance tuning."
         },
         {
-          title: "Interactive Dynamic Mortgage Amortization",
-          description: "Integrated an in-browser mortgage & EMI calculator allowing prospective buyers to adjust loan principal, down payment ratios, and tenure sliders with real-time payment breakdown."
+          title: "Side-by-Side 3-Property Comparison & EMI Matrix",
+          description: "Engineered a 3-property comparison modal across carpet area, INR pricing, and luxury amenities paired with an interactive mortgage amortization calculator."
         },
         {
-          title: "Real-Time Cloud State Sync with Firebase",
-          description: "Utilizes Firebase Firestore for real-time listing updates, persisted user wishlists, and multi-step VIP site-tour reservation workflows with asynchronous conflict resolution."
+          title: "Royal Navy & Gold UI + Broker Admin Portal",
+          description: "Styled in a Royal Navy Blue & Champagne Gold luxury design system with adaptive Google Maps integration, Framer Motion 3D physics, wishlist sync, and a secure Firebase Admin Dashboard."
         }
       ],
       technicalHighlights: [
-        "Gemini AI conversational search parsing unstructured buyer prompts into structured database queries",
-        "Interactive side-by-side comparison matrix evaluating up to 3 luxury developments simultaneously",
-        "Lighthouse performance optimization eliminating Cumulative Layout Shift (0 CLS) and instant Hero LCP",
-        "Neighborhood telemetry displaying transit accessibility, school ratings, and investment trends",
-        "Apple-inspired 3D card tilt physics and magnetic cursor interactions via Framer Motion",
-        "Live Google Maps integration with theme-adaptive CSS filters for dark and light modes",
-        "Secure broker administration dashboard for listing management and real-time lead tracking"
+        "3-attempt exponential-backoff retry pipeline hardening serverless Gemini AI natural-language search",
+        "14 lazy-loaded Vite route chunks paired with cursor-paginated Firebase Firestore queries (12/page)",
+        "0 Cumulative Layout Shift (CLS), instant Hero LCP optimization, and agentic discovery via llms-full.txt",
+        "Royal Navy Blue & Champagne Gold luxury palette grounded in realistic INR regional metrics",
+        "3-property side-by-side comparison matrix, EMI calculator, and authenticated Admin Dashboard"
       ],
       metrics: [
-        { label: "Search Accuracy", value: "98.5%" },
-        { label: "Query Latency", value: "< 250ms" },
-        { label: "Comparison Cap", value: "3 Properties" },
-        { label: "Cloud Sync", value: "Real-Time" }
+        { label: "Route Splitting", value: "14 Lazy Chunks" },
+        { label: "AI Retry Policy", value: "3x Exp. Backoff" },
+        { label: "Firestore Page", value: "12 Listings/Page" },
+        { label: "Layout Stability", value: "0 CLS (Optimized)" }
       ],
       outcomes: [
-        "Delivered intuitive natural language search experience eliminating complex manual filter menus.",
-        "Increased buyer engagement through side-by-side comparison matrices and instant mortgage calculations.",
-        "Deployed to production on Vercel with responsive, accessible Tailwind CSS v4 design system."
+        "Shipped as the 5-week AICTE Netmaxin Group Web Development Internship capstone project.",
+        "Eliminated layout shifts and cut initial JS payload via Vite route code-splitting and non-blocking assets.",
+        "Deployed to production on Vercel with zero-cache favicon headers and full SEO sitemap coverage."
       ]
     }
   },
@@ -430,43 +463,113 @@ export const featuredProjects = projects.slice(0, 3);
 export const otherProjects = projects.slice(3);
 
 export const skills: Record<string, string[]> = {
-  Languages: ["JavaScript", "TypeScript", "C", "C++", "SQL", "Java", "Python"],
-  "Frameworks & Libraries": ["React", "Next.js", "Tailwind CSS", "Node.js"],
-  "Core CS Subjects": ["Data Structures", "Algorithms", "Operating Systems", "DBMS", "Computer Networks", "TOC"],
-  "Systems & Performance": ["WebAssembly", "Microcontrollers (Arduino)", "Edge Compute", "Web Workers"],
-  "AI & Cloud": ["OCI Generative AI", "Gemini API", "Transformers.js", "Prompt Engineering"],
-  "Tools & Platforms": ["Git & GitHub", "Vercel", "Firebase", "Chart.js"],
+  Languages: ["C", "C++", "Java", "Python", "JavaScript (ES6+)", "TypeScript", "SQL"],
+  "Web Technologies": ["React.js", "Next.js", "Node.js", "Express.js", "HTML5 / CSS3", "WebAssembly", "Web Workers", "Service Workers (PWA)"],
+  "Cloud, DevOps & UI": ["AWS (ECS, ECR, VPC)", "Terraform", "Docker", "Tailwind CSS", "Framer Motion", "Vite", "Vercel", "Git & GitHub"],
+  "Databases & Caching": ["Oracle SQL / PL-SQL", "MySQL", "MongoDB", "Firebase / Firestore", "Upstash Redis"],
+  "AI & Edge Compute": ["OCI Generative AI", "Gemini API", "Transformers.js", "RAG & Vector Search", "Prompt Engineering"],
+  "Academic Coursework": ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "Compiler Design", "Artificial Intelligence"],
 };
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
-    role: "Web Development Intern",
-    org: "NETMAXIN GROUP",
-    period: "Sep 2026 - Present",
+    role: "Web Development Intern (5-Week Intensive)",
+    org: "Netmaxin Group (AICTE Internship)",
+    period: "Sep 2026 - Oct 2026",
     location: "Remote",
+    certificateUrl: "https://drive.google.com/file/d/1up6XC5lNwqkDpkFUN6k4kQWClB-UTDuX/view?usp=sharing",
     points: [
-      "Developing responsive and interactive web applications as part of a remote engineering team.",
-      "Utilizing modern frontend frameworks to build scalable user interfaces and improve client-side performance.",
+      "Developed responsive, mobile-first web interfaces and modular component libraries using React.js, JavaScript, HTML5, CSS3, and Tailwind CSS.",
+      "Integrated asynchronous RESTful APIs with 3-attempt exponential-backoff retries, implemented 14 lazy-loaded route chunks and paginated Firestore queries (12/page) via Vite bundling, and managed Git/GitHub workflows.",
+      "Spearheaded the capstone development of Estora, an AI real estate platform featuring Google Gemini API search, 3-property side-by-side comparison, Firebase inventory management, and a secure Admin Dashboard.",
     ],
     accent: "#f59e0b",
+  },
+  {
+    role: "Summer Industrial Training — Generative AI",
+    org: "Oracle MyLearn (VIT BCSE399J)",
+    period: "Jun 2026 - Jul 2026",
+    location: "Online",
+    certificateUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=7B2126EC6B5F86CE8B7B468F5845A682E7195E9FDEC54299A5C8D6F553258C29",
+    points: [
+      "Completed 50-day structured industrial training on LLM architectures, OCI Generative AI clusters, T-Few fine-tuning, Oracle Database 23ai vector search (HNSW/IVF), and RAG agents with LangChain.",
+      "Passed the proctored Oracle 1Z0-1127-25 certification exam with 92%, earning Oracle Certified Professional status.",
+    ],
+    accent: "#ef4444",
   },
   {
     role: "Hackathon Participant (AI & ML Track)",
     org: "InnoHack 2.0 — VIT Vellore",
     period: "Aug 2026",
     location: "Vellore, India",
+    certificateUrl: "https://innovation-vit-innohack-participants.web.app/verify/INOHAC260004441.4bdb2a7e923ed9b7",
     points: [
-      "Built KYC, an offline in-browser AI job-skill matching application.",
-      "Implemented in-browser semantic skill-matching with Transformers.js and client-side cosine similarity.",
-      "Added an AI career coach using the Gemini API to generate personalized learning roadmaps.",
+      "Built KYC, a privacy-first Edge AI career intelligence PWA ranking top 9 role matches across 174 vectorized profiles (55 roles) via 384-D Transformers.js embeddings.",
+      "Added an adaptive Google Gemini API career coach across 4 languages alongside a multi-turn VoiceInterview Studio, sandboxed CodeArena verifier, and 5-axis skill radar dashboard.",
     ],
     accent: "#3b82f6",
   },
 ];
 
-export const certifications = [
-  { title: "OCI 2025 Certified Generative AI Professional", org: "Oracle", id: "ID: 329728285OCI25GAIOCP", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=7B2126EC6B5F86CE8B7B468F5845A682E7195E9FDEC54299A5C8D6F553258C29" },
-  { title: "Deloitte Technology Job Simulation", org: "Forage", id: "ID: uoD2eFweqoHbeQne8", url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_6a3f35a39bd7724d459ee4d6_1782549561128_completion_certificate.pdf" },
-  { title: "Software Test Engineer Certificate", org: "MSDE Skill India & NASSCOM", id: "Issued: Jul 2026", url: "https://skill-india-dev.s3.ap-south-1.amazonaws.com/certificate_generic/uploaded_elements/2026071403084459/certificate_5c5ad779-6513-4b77-aee9-18e061cd3be2.pdf?response-content-disposition=inline&response-content-type=application%2Fpdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260915T151533Z&X-Amz-SignedHeaders=host&X-Amz-Expires=2000&X-Amz-Credential=AKIA3OJCFBJTPLAN4OGU%2F20260915%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=a904cdbe9728d0109cfaf92e524160fe888d29d21dfcce602e8d23d7ee2f2520" },
-  { title: "INNOHACK 2.0 Certificate of Participation", org: "Institution's Innovation Council, VIT Vellore", id: "ID: INOHAC260004441", url: "https://innovation-vit-innohack-participants.web.app/verify/INOHAC260004441.4bdb2a7e923ed9b7" },
+export const education: EducationItem[] = [
+  {
+    school: "Vellore Institute of Technology (VIT)",
+    degree: "B.Tech in Computer Science & Engineering (Core)",
+    grade: "8.88 CGPA",
+    period: "Jul 2024 - 2028 (Expected)",
+    location: "Vellore, Tamil Nadu",
+    isPursuing: true,
+  },
+  {
+    school: "Sri Chaitanya Junior College",
+    degree: "Intermediate Education (MPC)",
+    grade: "94.6%",
+    period: "2022 - 2024",
+    location: "Andhra Pradesh, India",
+  },
+  {
+    school: "Aditya Talent School",
+    degree: "Secondary Education (Class X)",
+    grade: "93.33%",
+    period: "2019 - 2022",
+    location: "Andhra Pradesh, India",
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    title: "AWS Certified Cloud Practitioner",
+    org: "Amazon Web Services (AWS)",
+    id: "Validation: 8e72ef2d732b496c9470b912a8936385 · Nov 2026",
+    url: "https://www.credly.com/badges/c6382f44-f9b0-4e88-a56e-f2a3aca67356/public_url",
+  },
+  {
+    title: "OCI 2025 Certified Generative AI Professional",
+    org: "Oracle",
+    id: "ID: 329728285OCI25GAIOCP · Score: 92%",
+    url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=7B2126EC6B5F86CE8B7B468F5845A682E7195E9FDEC54299A5C8D6F553258C29",
+  },
+  {
+    title: "Web Development Virtual Internship Certificate",
+    org: "Netmaxin Group (AICTE)",
+    id: "ID: NMX-1000017WD10212193675 · Oct 2026",
+    url: "https://drive.google.com/file/d/1up6XC5lNwqkDpkFUN6k4kQWClB-UTDuX/view?usp=sharing",
+  },
+  {
+    title: "Deloitte Technology Job Simulation",
+    org: "Forage",
+    id: "ID: uoD2eFweqoHbeQne8",
+    url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_6a3f35a39bd7724d459ee4d6_1782549561128_completion_certificate.pdf",
+  },
+  {
+    title: "INNOHACK 2.0 Certificate of Participation",
+    org: "Institution's Innovation Council, VIT Vellore",
+    id: "ID: INOHAC260004441 · Aug 2026",
+    url: "https://innovation-vit-innohack-participants.web.app/verify/INOHAC260004441.4bdb2a7e923ed9b7",
+  },
+  {
+    title: "Software Test Engineer Certificate",
+    org: "MSDE Skill India & NASSCOM",
+    id: "Issued: Jul 2026",
+  },
 ];

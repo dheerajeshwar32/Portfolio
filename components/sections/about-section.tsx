@@ -17,8 +17,8 @@ export function AboutSection() {
               student at <strong className="text-foreground">VIT Vellore</strong>, expecting to graduate in 2028.
             </p>
             <p>
-              I thrive on translating a strong foundation in Data Structures, Algorithms, OS, and DBMS into real-world code. Beyond algorithms, I continuously explore modern web technologies—from React and WebAssembly to hardware integration and GenAI—to build highly functional, full-stack platforms like{" "}
-              <strong className="text-foreground">PerfectByte</strong> and <strong className="text-foreground">healthOS</strong>.
+              I thrive on translating a strong foundation in Data Structures, Algorithms, OS, DBMS, Compilers, and Cloud Architecture into real-world systems. From client-side WebAssembly engines and LLVM compilers to carbon-aware AWS routers and Edge AI platforms, I build production-ready tools including{" "}
+              <strong className="text-foreground">PerfectByte</strong>, <strong className="text-foreground">CarbonRoute</strong>, and <strong className="text-foreground">KYC</strong>.
             </p>
             <div className="flex gap-4 pt-2">
               <a
